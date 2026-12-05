@@ -1,0 +1,18 @@
+{
+  "name": "Hue Tubes: Colour Sort Puzzle",
+  "short_name": "Hue Tubes",
+  "description": "A calm colour-sorting puzzle. Pour the marbles until every tube holds one colour.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2a",
+  "theme_color": "#24124a",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

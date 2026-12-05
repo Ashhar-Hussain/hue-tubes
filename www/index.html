@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hue Tubes</title>
+<meta name="description" content="Hue Tubes: a calm colour-sorting puzzle. Pour the balls until every tube holds one colour. Endless levels, hints, undo, and it works offline.">
+<meta name="theme-color" content="#24124a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+/* VOICE game: calm and bright, a toy you want to touch
+   IDEA a lab rack of glass test tubes filled with glossy marbles, sorted by colour
+   PICTURE the rack itself, filling the phone, with marbles that lift and glide between tubes
+   COLOUR deep violet night ground, glass in pale light, twelve saturated marble colours, gold for stars
+   TYPE system rounded sans, heavy for the level number
+   LAYOUT phone first: slim top bar with level and moves, the rack in the middle, four round buttons at the thumb; laptop: the same, centred */
+:root{color-scheme:dark;--bg1:#2b1557;--bg2:#120a2a;--ink:#fff;--soft:#c9bfe6;--glass:rgba(255,255,255,.10);--rim:rgba(255,255,255,.55);--gold:#ffc83d;--sel:#7cf0d0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2) 70%) fixed;color:var(--ink);font:16px/1.4 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;max-width:760px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px calc(max(12px,env(safe-area-inset-bottom)) + var(--ad-h,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.stat{text-align:center;line-height:1.1}
+.stat b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--soft);text-transform:none}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn[aria-pressed=false]{opacity:.55}
+main{position:relative;display:grid;place-items:center;padding:8px 0}
+.prompt{position:absolute;top:6px;left:0;right:0;text-align:center;color:var(--soft);font-size:15px;transition:opacity .4s}
+.board{display:flex;flex-direction:column;gap:var(--rowgap,26px);align-items:center}
+.row{display:flex;justify-content:center;gap:var(--gap,14px)}
+.tube{position:relative;width:var(--tw,56px);height:var(--th,200px);border:3px solid var(--rim);border-top:0;border-radius:0 0 calc(var(--tw,56px)/2) calc(var(--tw,56px)/2);background:linear-gradient(90deg,rgba(255,255,255,.16),var(--glass) 30%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.14));cursor:pointer;transition:transform .18s,box-shadow .18s}
+.tube::before{content:"";position:absolute;top:-6px;left:-7px;right:-7px;height:8px;border-radius:5px;background:var(--rim)}
+.tube.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--sel),0 10px 30px rgba(124,240,208,.25)}
+.tube.done::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 22px rgba(255,200,61,.55);pointer-events:none}
+.tube.hint{animation:pulse 1s ease-in-out 3}
+.tube.shake{animation:shake .3s}
+.ball{position:absolute;left:50%;width:var(--bs,44px);height:var(--bs,44px);margin-left:calc(var(--bs,44px)/-2);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--bs,44px)*.42);color:rgba(0,0,0,.55);font-weight:900;transition:transform .26s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.ball::after{content:"";position:absolute;left:18%;top:12%;width:34%;height:26%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+.sym .ball i{font-style:normal;position:relative;z-index:1}
+.ball i{display:none}
+.sym .ball i{display:block}
+footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{position:relative;min-width:64px;height:64px;border-radius:20px;border:0;background:rgba(255,255,255,.12);color:var(--ink);display:grid;place-items:center;gap:2px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn .tag{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#2b1557;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.03em;line-height:1.4}
+.btn.wait{opacity:.6;cursor:progress}
+.btn svg{width:24px;height:24px}
+.btn:active,.iconbtn:active{transform:scale(.95)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn small{font-size:11px;color:var(--soft);font-weight:600}
+:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.win{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,5,25,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.win.on{opacity:1;pointer-events:auto}
+.card{background:linear-gradient(#3a1f73,#24124a);border:2px solid rgba(255,255,255,.25);border-radius:26px;padding:26px 28px;text-align:center;width:min(86vw,340px);transform:scale(.9);transition:transform .3s}
+.win.on .card{transform:none}
+.card h2{margin:0 0 6px;font-size:28px;font-weight:900}
+.stars{font-size:42px;letter-spacing:6px;color:rgba(255,255,255,.2);margin:6px 0}
+.stars .on{color:var(--gold);text-shadow:0 0 18px rgba(255,200,61,.6)}
+.card p{color:var(--soft);margin:0 0 16px}
+.go{border:0;border-radius:16px;background:var(--gold);color:#2b1557;font:inherit;font-weight:900;font-size:18px;height:54px;width:100%;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(110px + var(--ad-h,0px));transform:translateX(-50%);background:rgba(255,255,255,.92);color:#2b1557;border-radius:999px;padding:8px 16px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.legal{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:11px;color:var(--soft);opacity:.75}
+.legal a,.legal button{color:inherit}
+.legal button{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--gold),0 0 26px rgba(255,200,61,.6)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.ball,.tube,.card,.win{transition:none}.tube.hint,.tube.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><img src="icons/icon-192.png" alt="">Hue Tubes</div>
+    <div class="stat"><b id="level">1</b><span>Level</span></div>
+    <div class="stat"><b id="moves">0</b><span id="par">Moves</span></div>
+    <div style="display:flex;gap:6px">
+      <button class="iconbtn" id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button class="iconbtn" id="symbols" aria-pressed="false" aria-label="Show shapes on marbles (colour-blind help)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M17 4l3 5h-6z"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14l3 3-3 3-3-3z"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <p class="prompt" id="prompt">Tap a tube, then tap where to pour</p>
+    <div class="board" id="board" aria-label="Puzzle board"></div>
+  </main>
+  <footer>
+    <button class="btn" id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+    <button class="btn" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Restart</button>
+    <button class="btn" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>Hint<b class="tag" id="hintTag" hidden></b></button>
+    <button class="btn" id="extra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v13a4 4 0 0 0 8 0V3"/><path d="M12 7v6M9 10h6"/></svg>+ Tube</button>
+  </footer>
+  <div class="legal"><a href="privacy.html">Privacy</a><button type="button" id="adChoices" hidden>Ad choices</button></div>
+</div>
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winH">
+  <div class="card"><h2 id="winH">Level solved</h2><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div><p id="winText"></p><button class="go" id="next">Next level</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

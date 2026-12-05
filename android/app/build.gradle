@@ -1,0 +1,81 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+// Release signing comes only from environment variables, so no key or password is ever stored in
+// the repository: HUETUBES_KEYSTORE (absolute path to the upload key), HUETUBES_KEYSTORE_PASSWORD,
+// HUETUBES_KEY_ALIAS and HUETUBES_KEY_PASSWORD. Without them, bundleRelease makes an unsigned bundle.
+def env = System.getenv()
+def releaseSigning = ['HUETUBES_KEYSTORE', 'HUETUBES_KEYSTORE_PASSWORD', 'HUETUBES_KEY_ALIAS', 'HUETUBES_KEY_PASSWORD'].every { env[it] }
+// Your AdMob app ID (ca-app-pub-...~...). Google's test app ID is used until you set ADMOB_APP_ID.
+def testAdmobAppId = 'ca-app-pub-3940256099942544~3347511713'
+def admobAppId = env['ADMOB_APP_ID'] ?: (project.findProperty('admobAppId') ?: testAdmobAppId)
+if (releaseSigning && admobAppId == testAdmobAppId) {
+    logger.warn('WARNING: this signed release uses Google\'s TEST AdMob app ID. Set ADMOB_APP_ID and your ad unit IDs (www/ads-config.js) before uploading to Google Play.')
+}
+
+android {
+    namespace = "com.ashharhussain.huetubes"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.ashharhussain.huetubes"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // Raise VERSION_CODE for every upload to Google Play.
+        versionCode((env['VERSION_CODE'] ?: project.findProperty('versionCode') ?: '1') as Integer)
+        versionName(env['VERSION_NAME'] ?: project.findProperty('versionName') ?: '1.0.0')
+        manifestPlaceholders = [admobAppId: admobAppId]
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (releaseSigning) {
+            release {
+                storeFile file(env['HUETUBES_KEYSTORE'])
+                storePassword env['HUETUBES_KEYSTORE_PASSWORD']
+                keyAlias env['HUETUBES_KEY_ALIAS']
+                keyPassword env['HUETUBES_KEY_PASSWORD']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (releaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
