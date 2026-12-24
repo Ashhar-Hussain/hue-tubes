@@ -2,6 +2,7 @@
 // full-screen ad between levels. Google's consent form (UMP) runs first where the law needs it.
 // On the web, or if anything fails, ads stay off and every hint is free, so the game always works.
 import { AD_UNITS, AD_RULES, TEST_PREFIX } from "./ads-config.js";
+import { createCrazyGamesAds } from "./portal-ads.js";
 
 // Event names used by @capacitor-community/admob 9.
 const EV = {
@@ -203,6 +204,11 @@ export function createAds({
   };
 }
 
+// The CrazyGames build sets HUE_PORTAL before the game starts and loads the CrazyGames SDK;
+// every other web build (this site, itch.io) has no ads, and the Android app uses AdMob.
 export default function setupAds() {
-  return createAds({ cap: globalThis.Capacitor, log: (...args) => console.warn("[ads]", ...args) });
+  const log = (...args) => console.warn("[ads]", ...args);
+  const cg = globalThis.CrazyGames && globalThis.CrazyGames.SDK;
+  if (globalThis.HUE_PORTAL === "crazygames" && cg) return createCrazyGamesAds({ sdk: cg, log });
+  return createAds({ cap: globalThis.Capacitor, log });
 }

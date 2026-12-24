@@ -9,12 +9,14 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node tests/test-core.mjs && node --test tests/ads.test.mjs",
+    "test": "node tests/test-core.mjs && node --test tests/ads.test.mjs tests/portal.test.mjs",
     "test:ui": "node tests/ui.test.mjs",
     "icons": "python3 tools/make_icons.py",
     "sync": "cap sync android",
     "apk": "cap sync android && cd android && ./gradlew assembleDebug",
-    "aab": "cap sync android && cd android && ./gradlew bundleRelease"
+    "aab": "cap sync android && cd android && ./gradlew bundleRelease",
+    "portals": "python3 tools/build_portals.py",
+    "test:portals": "python3 tools/build_portals.py && node tests/portal-ui.test.mjs"
   },
   "dependencies": {
     "@capacitor-community/admob": "9.0.0",

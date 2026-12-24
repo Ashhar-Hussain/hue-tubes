@@ -23,6 +23,15 @@ A calm colour-sorting puzzle: pour the marbles between tubes until every tube ho
   - A full-screen ad between levels at most every 3 levels, never before level 8 and never within 150 seconds of another full-screen ad. All of these numbers are in [www/ads-config.js](www/ads-config.js).
   - If consent is refused or the ad SDK fails, ads stay off and every hint is free. The web version never shows ads.
 
+## Web game portals (CrazyGames and itch.io)
+
+`python3 tools/build_portals.py` builds two uploads from the same game:
+
+- `dist/hue-tubes-crazygames.zip` uses the CrazyGames HTML5 SDK v3 through [www/portal-ads.js](www/portal-ads.js), with the same player-friendly rules as the Android app: the first hint on each level is free, a rewarded video only when the player asks for another (free if no video can be shown), a midgame ad at most every 3 levels from level 8 and never within 150 seconds of another, sound muted and input paused while an ad plays, and the gameplay events CrazyGames asks for (`gameplayStart`, `gameplayStop`, `happytime`).
+- `dist/hue-tubes-itch.zip` has no ads.
+
+Both leave out the service worker and the manifest, since the portal hosts the files. `npm test` checks the CrazyGames ad logic with a fake SDK, and `npm run test:portals` plays both builds in headless Chromium. Covers and the upload steps are in [store/portals](store/portals/listing.md).
+
 ## Tests
 
 | Command | What it checks | Result |

@@ -16,9 +16,9 @@ import setupAds from "./ads.js";
   const colorsOf = () => tubes.map((t) => t.map((b) => b.c));
 
   // Sound effects are synthesised, so the game needs no audio files and works offline.
-  let ctx = null;
+  let ctx = null, adPlaying = false;
   function tone(freq, dur = 0.08, type = "sine", gain = 0.12, when = 0) {
-    if (!store.sound) return;
+    if (!store.sound || adPlaying) return;
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + when;
@@ -155,6 +155,7 @@ import setupAds from "./ads.js";
     $("#stars").replaceChildren(...[0, 1, 2].map((k) => { const s = document.createElement("span"); s.textContent = "★"; if (k < stars) s.className = "on"; return s; }));
     $("#winText").textContent = `${movesMade} moves, par ${par}.${stars === 3 ? " Perfect!" : " Try for fewer moves next time."}`;
     $("#win").classList.add("on"); sfx.win();
+    if (ads.levelSolved) ads.levelSolved(level, stars);
     $("#next").focus();
   }
 
@@ -191,6 +192,8 @@ import setupAds from "./ads.js";
     else { tag.hidden = false; tag.textContent = "\u25B6 AD"; btn.setAttribute("aria-label", "Hint (watch a short video ad)"); }
     btn.classList.toggle("wait", s.busy);
     $("#adChoices").hidden = !s.privacyOptions;
+    // a web portal's video ad mutes the game while it plays
+    if (!!s.adPlaying !== adPlaying) { adPlaying = !!s.adPlaying; if (ctx) (adPlaying ? ctx.suspend() : ctx.resume()).catch(() => {}); }
   }
   ads.subscribe(renderAds);
   renderAds(ads.snapshot());
@@ -207,5 +210,7 @@ import setupAds from "./ads.js";
   ads.init();
   // Offline support for the web version; the Android app already ships its files, so it skips this.
   const nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  if (!nativeApp && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Game portals (CrazyGames, itch.io) host the files themselves, so their builds skip it too.
+  if (!nativeApp && !globalThis.HUE_PORTAL && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (globalThis.HUE_PORTAL) { const legal = document.querySelector(".legal"); if (legal) legal.style.display = "none"; }
 }

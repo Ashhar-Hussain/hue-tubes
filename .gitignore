@@ -14,3 +14,4 @@ android/local.properties
 tests/ui-android.png
 tools/icon-preview.png
 .netlify/
+dist/

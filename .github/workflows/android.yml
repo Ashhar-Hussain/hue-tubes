@@ -21,6 +21,8 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run test:ui
+      - name: Portal builds (CrazyGames and itch.io) in headless Chromium
+        run: npm run test:portals
   android:
     needs: test
     runs-on: ubuntu-latest
