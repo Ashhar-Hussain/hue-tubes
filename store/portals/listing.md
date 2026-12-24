@@ -23,7 +23,7 @@ Build both uploads with `python3 tools/build_portals.py` (creates `dist/hue-tube
    - a midgame ad between levels at most every 3 levels, never before level 8 and never within 150 seconds of another ad (CrazyGames adds its own pacing);
    - sound is muted and input paused while an ad plays.
 3. Test it in the Developer Portal preview (it shows demo ads), then submit for review.
-4. **Covers:** `cover-landscape-1920x1080.png`, `cover-portrait-800x1200.png`, `cover-square-800x800.png`. A short gameplay video is also needed (record level 4 to 6 being solved).
+4. **Covers:** `cover-landscape-1920x1080.png`, `cover-portrait-800x1200.png`, `cover-square-800x800.png`. **Preview videos** (both are required): `preview-landscape-1920x1080.mp4` and `preview-portrait-1080x1620.mp4`. Each opens on the cover, then shows level 11 solved at par with no sound, in 18 seconds. Re-record them with `node tools/record_preview.mjs` after the game changes.
 5. **Category:** Puzzle. **Tags:** Color, Sorting, Casual, Relaxing, Mouse, Mobile. **Orientation:** portrait, mobile friendly; it also plays on desktop.
 6. **Controls:** Click or tap a tube to pick up its top marbles, then click or tap another tube to pour. Buttons: Undo, Restart, Hint and +Tube (one extra empty tube per level).
 
