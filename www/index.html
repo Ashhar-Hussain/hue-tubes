@@ -63,6 +63,7 @@ footer.tight{gap:8px}footer.tight .btn{font-size:11px;padding:6px 6px}footer.tig
 .stars{font-size:42px;letter-spacing:6px;color:rgba(255,255,255,.2);margin:6px 0}
 .stars .on{color:var(--gold);text-shadow:0 0 18px rgba(255,200,61,.6)}
 .card p{color:var(--soft);margin:0 0 16px}
+.card .streak{margin:-8px 0 16px;font-weight:800;color:var(--gold)}.go.alt{background:rgba(255,255,255,.14);color:var(--ink);margin-bottom:10px}#daily[aria-pressed="true"]{background:var(--gold);color:#2b1557}header.compact .brandName{display:none}
 .go{border:0;border-radius:16px;background:var(--gold);color:#2b1557;font:inherit;font-weight:900;font-size:18px;height:54px;width:100%;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(110px + var(--ad-h,0px));transform:translateX(-50%);background:rgba(255,255,255,.92);color:#2b1557;border-radius:999px;padding:8px 16px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
@@ -77,12 +78,13 @@ footer.tight{gap:8px}footer.tight .btn{font-size:11px;padding:6px 6px}footer.tig
 <body>
 <div class="app">
   <header>
-    <div class="brand"><img src="icons/icon-192.png" alt="">Hue Tubes</div>
-    <div class="stat"><b id="level">1</b><span data-i18n="level">Level</span></div>
+    <div class="brand"><img src="icons/icon-192.png" alt=""><span class="brandName">Hue Tubes</span></div>
+    <div class="stat"><b id="level">1</b><span id="levelLabel" data-i18n="level">Level</span></div>
     <div class="stat"><b id="moves">0</b><span id="par">Moves</span></div>
     <div style="display:flex;gap:6px">
       <button class="iconbtn" id="sound" aria-pressed="true" aria-label="Sound" data-i18n-label="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
       <button class="iconbtn" id="symbols" aria-pressed="false" aria-label="Show shapes on marbles (colour-blind help)" data-i18n-label="shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M17 4l3 5h-6z"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14l3 3-3 3-3-3z"/></svg></button>
+      <button class="iconbtn" id="daily" aria-pressed="false" aria-label="Daily puzzle" data-i18n-label="dailyLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.8" fill="currentColor" stroke="none"/></svg></button>
     </div>
   </header>
   <main>
@@ -98,7 +100,7 @@ footer.tight{gap:8px}footer.tight .btn{font-size:11px;padding:6px 6px}footer.tig
   <div class="legal"><a href="privacy.html" data-i18n="privacy">Privacy</a><button type="button" id="adChoices" hidden data-i18n="adChoices">Ad choices</button></div>
 </div>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winH">
-  <div class="card"><h2 id="winH" data-i18n="solvedTitle">Level solved</h2><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div><p id="winText"></p><button class="go" id="next" data-i18n="next">Next level</button></div>
+  <div class="card"><h2 id="winH" data-i18n="solvedTitle">Level solved</h2><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div><p id="winText"></p><p class="streak" id="winStreak" hidden></p><button class="go alt" id="share" type="button" hidden data-i18n="share">Share</button><button class="go" id="next" data-i18n="next">Next level</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="app.js"></script>

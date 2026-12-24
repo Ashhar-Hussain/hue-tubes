@@ -17,6 +17,9 @@ Hue Tubes is a calm colour-sorting puzzle. Tap a tube, then tap where to pour. M
 Every level can be solved
 A built-in solver checks each level before you see it and sets its par, so there are no impossible deals. Level 1 starts with 3 colours, and the puzzles grow to 12 colours and two rows of tubes.
 
+A new puzzle every day
+The daily puzzle is the same for everyone. Keep your streak going and share your result.
+
 Help when you need it
 - Hint shows the next move of a full solution, so following hints always finishes the level.
 - Undo, Restart and one extra tube per level.

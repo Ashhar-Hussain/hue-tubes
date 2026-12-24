@@ -1,4 +1,4 @@
-import { CAP, deal, canPour, isDone, isSolved, hintPlanner, topRun } from "./game-core.js";
+import { CAP, deal, dealDaily, canPour, isDone, isSolved, hintPlanner, topRun } from "./game-core.js";
 import setupAds from "./ads.js";
 import { t as tx, localizePage } from "./i18n.js";
 {
@@ -9,7 +9,13 @@ import { t as tx, localizePage } from "./i18n.js";
   const KEY = "huetubes:v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
-  const store = Object.assign({ level: 1, sound: true, symbols: false, best: {} }, load());
+  const store = Object.assign({ level: 1, sound: true, symbols: false, best: {}, daily: { last: 0, streak: 0, results: {} } }, load());
+  // The daily puzzle is numbered from 1 December 2026 in the player's own time zone; ?day=N opens another day's puzzle.
+  const DAILY_EPOCH = Date.UTC(2026, 11, 1), SHARE_URL = "https://hue-tubes.netlify.app/";
+  const today = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - DAILY_EPOCH) / 86400000) + 1; };
+  const dayParam = Number(new URLSearchParams(location.search).get("day"));
+  const dailyNumber = () => (Number.isInteger(dayParam) && dayParam > 0 ? dayParam : today());
+  let mode = "levels", dailyDay = 0;
 
   let tubes = [], start = [], history = [], selected = -1, movesMade = 0, par = 0, extraUsed = false, busy = false, nextId = 0, advancing = false;
   const ads = setupAds();
@@ -39,18 +45,37 @@ import { t as tx, localizePage } from "./i18n.js";
 
   function toast(text) { const t = $("#toast"); t.textContent = text; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1600); }
 
-  function startLevel(level, keepBoard) {
-    const d = deal(level);
+  function setBoard(d, keepBoard) {
     par = d.par;
     start = d.board.map((t) => t.map((c) => ({ id: nextId++, c })));
     tubes = keepBoard || start.map((t) => t.slice());
     history = []; selected = -1; movesMade = 0; extraUsed = false;
-    $("#level").textContent = level;
     $("#par").textContent = tx("movesPar", { p: par });
-    $("#prompt").style.opacity = level === 1 ? "1" : "0";
     $("#win").classList.remove("on");
+  }
+
+  function startLevel(level, keepBoard) {
+    mode = "levels";
+    setBoard(deal(level), keepBoard);
+    $("#level").textContent = level;
+    $("#levelLabel").textContent = tx("level");
+    $("#daily").setAttribute("aria-pressed", "false");
+    $("#prompt").style.opacity = level === 1 ? "1" : "0";
     ads.onLevel(level);
     build(); render();
+  }
+
+  // The daily puzzle shares the current level's hint allowance and never triggers a full-screen ad.
+  function startDaily() {
+    mode = "daily"; dailyDay = dailyNumber();
+    setBoard(dealDaily(dailyDay));
+    $("#level").textContent = `#${dailyDay}`;
+    $("#levelLabel").textContent = tx("daily");
+    $("#daily").setAttribute("aria-pressed", "true");
+    $("#prompt").style.opacity = "0";
+    build(); render();
+    const done = store.daily.results[dailyDay];
+    if (done) showDailyCard(done);
   }
 
   // Size the rack to the screen: one row up to 7 tubes, two rows after that.
@@ -147,14 +172,62 @@ import { t as tx, localizePage } from "./i18n.js";
     if (isSolved(colorsOf())) setTimeout(won, 450);
   }
 
+  const starsFor = (m, p) => (m <= p ? 3 : m <= Math.ceil(p * 1.3) ? 2 : 1);
+  function showStars(stars) {
+    $("#stars").replaceChildren(...[0, 1, 2].map((k) => { const s = document.createElement("span"); s.textContent = "★"; if (k < stars) s.className = "on"; return s; }));
+  }
+
+  // The first finish of the day is the one that counts and can be shared.
+  function recordDaily(stars) {
+    const d = store.daily, day = dailyDay;
+    if (!d.results[day]) {
+      d.results[day] = { m: movesMade, p: par, s: stars };
+      d.streak = d.last === day - 1 ? d.streak + 1 : d.last === day ? d.streak : 1;
+      d.last = Math.max(d.last, day);
+      Object.keys(d.results).map(Number).sort((a, b) => b - a).slice(40).forEach((k) => delete d.results[k]);
+      save();
+    }
+    return d.results[day];
+  }
+  function showDailyCard(r) {
+    $("#winH").textContent = tx("dailySolved", { n: dailyDay });
+    showStars(r.s);
+    $("#winText").textContent = `${tx("result", { m: r.m, p: r.p })} ${tx(r.s === 3 ? "perfect" : "tryFewer")}`;
+    const streak = $("#winStreak");
+    streak.textContent = tx("streak", { n: store.daily.streak }); streak.hidden = !store.daily.streak;
+    $("#share").hidden = false;
+    $("#next").textContent = tx("backToLevels");
+    $("#win").classList.add("on");
+    $("#share").focus();
+  }
+  async function shareDaily() {
+    const r = store.daily.results[dailyDay];
+    if (!r) return;
+    const lines = [`Hue Tubes · ${tx("dailyN", { n: dailyDay })} · ${"★".repeat(r.s)}${"☆".repeat(3 - r.s)}`, tx("result", { m: r.m, p: r.p })];
+    if (!globalThis.HUE_PORTAL) lines.push(SHARE_URL); // game portals do not allow links to other sites
+    const text = lines.join("\n");
+    if (navigator.share && !globalThis.HUE_PORTAL) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(text); toast(tx("copied")); } catch { toast(tx("copyFailed")); }
+  }
+
   function won() {
     const level = store.level;
-    const stars = movesMade <= par ? 3 : movesMade <= Math.ceil(par * 1.3) ? 2 : 1;
+    const stars = starsFor(movesMade, par);
+    if (mode === "daily") {
+      const r = recordDaily(stars);
+      showDailyCard(r); sfx.win();
+      if (ads.levelSolved) ads.levelSolved(level, stars);
+      return;
+    }
     store.best[level] = Math.min(store.best[level] || Infinity, movesMade);
     store.level = level + 1; save();
     $("#winH").textContent = tx("solved", { n: level });
-    $("#stars").replaceChildren(...[0, 1, 2].map((k) => { const s = document.createElement("span"); s.textContent = "★"; if (k < stars) s.className = "on"; return s; }));
+    showStars(stars);
     $("#winText").textContent = `${tx("result", { m: movesMade, p: par })} ${tx(stars === 3 ? "perfect" : "tryFewer")}`;
+    $("#winStreak").hidden = true; $("#share").hidden = true;
+    $("#next").textContent = tx("next");
     $("#win").classList.add("on"); sfx.win();
     if (ads.levelSolved) ads.levelSolved(level, stars);
     $("#next").focus();
@@ -162,10 +235,13 @@ import { t as tx, localizePage } from "./i18n.js";
 
   $("#next").addEventListener("click", async () => {
     if (advancing) return;
+    if (mode === "daily") { startLevel(store.level); return; }
     advancing = true;
     $("#win").classList.remove("on");
     try { await ads.betweenLevels(store.level - 1); } finally { advancing = false; startLevel(store.level); }
   });
+  $("#share").addEventListener("click", shareDaily);
+  $("#daily").addEventListener("click", () => { if (busy || advancing) return; if (mode === "daily") startLevel(store.level); else startDaily(); });
   $("#undo").addEventListener("click", () => { if (busy || !history.length) return; tubes = history.pop(); movesMade = Math.max(0, movesMade - 1); selected = -1; if (tubes.length !== tubeEls.length) build(); render(); tone(440, 0.05); });
   $("#restart").addEventListener("click", () => { if (busy) return; tubes = start.map((t) => t.slice()); history = []; movesMade = 0; selected = -1; extraUsed = false; build(); render(); tone(330, 0.08); });
   $("#extra").addEventListener("click", () => { if (busy || extraUsed) return; history.push(tubes.map((t) => t.slice())); tubes.push([]); extraUsed = true; build(); render(); toast(tx("extraAdded")); tone(700, 0.08); });
@@ -206,6 +282,9 @@ import { t as tx, localizePage } from "./i18n.js";
   $("#symbols").addEventListener("click", (e) => toggle(e.currentTarget, "symbols"));
   // Long button labels (Russian, Polish, Indonesian) can need a smaller size on narrow phones.
   function fitFooter() {
+    const header = $("header");
+    header.classList.remove("compact");
+    if (header.scrollWidth > header.clientWidth + 1) header.classList.add("compact");
     const footer = $("footer"), btns = [...footer.querySelectorAll(".btn")];
     const oneRow = () => new Set(btns.map((b) => Math.round(b.getBoundingClientRect().top))).size === 1;
     footer.classList.remove("tight", "tighter");

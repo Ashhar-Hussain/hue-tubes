@@ -11,6 +11,7 @@ export const STRINGS = {
     pour: "Pour tube {a} into tube {b}", freeThisTime: "(free this time)", free: "FREE", ad: "\u25B6 AD",
     sound: "Sound", shapes: "Show shapes on marbles (colour-blind help)", board: "Puzzle board", tubeN: "Tube {n}",
     hintFree: "Hint ({n} free on this level)", hintAd: "Hint (watch a short video ad)",
+    daily: "Daily", dailyLabel: "Daily puzzle", dailyN: "Daily #{n}", dailySolved: "Daily #{n} solved", streak: "Daily streak: {n}", share: "Share", copied: "Result copied", copyFailed: "Could not copy the result", backToLevels: "Back to levels",
   },
   es: {
     level: "Nivel", moves: "Movimientos", movesPar: "Movimientos (par\u00A0{p})", prompt: "Toca un tubo y luego toca dónde verterlo",
@@ -21,6 +22,7 @@ export const STRINGS = {
     pour: "Vierte el tubo {a} en el tubo {b}", freeThisTime: "(gratis esta vez)", free: "GRATIS", ad: "\u25B6 VÍDEO",
     sound: "Sonido", shapes: "Mostrar formas en las canicas (ayuda para daltonismo)", board: "Tablero del puzle", tubeN: "Tubo {n}",
     hintFree: "Pista (gratis en este nivel: {n})", hintAd: "Pista (mira un vídeo corto)",
+    daily: "Diario", dailyLabel: "Puzle diario", dailyN: "Diario #{n}", dailySolved: "Diario #{n} completado", streak: "Racha diaria: {n}", share: "Compartir", copied: "Resultado copiado", copyFailed: "No se pudo copiar el resultado", backToLevels: "Volver a los niveles",
   },
   pt: {
     level: "Nível", moves: "Jogadas", movesPar: "Jogadas (par\u00A0{p})", prompt: "Toque em um tubo e depois onde despejar",
@@ -31,6 +33,7 @@ export const STRINGS = {
     pour: "Despeje o tubo {a} no tubo {b}", freeThisTime: "(grátis desta vez)", free: "GRÁTIS", ad: "\u25B6 VÍDEO",
     sound: "Som", shapes: "Mostrar formas nas bolinhas (ajuda para daltonismo)", board: "Tabuleiro do quebra-cabeça", tubeN: "Tubo {n}",
     hintFree: "Dica (grátis neste nível: {n})", hintAd: "Dica (assista a um vídeo curto)",
+    daily: "Diário", dailyLabel: "Desafio diário", dailyN: "Diário #{n}", dailySolved: "Diário #{n} concluído", streak: "Sequência diária: {n}", share: "Compartilhar", copied: "Resultado copiado", copyFailed: "Não foi possível copiar o resultado", backToLevels: "Voltar aos níveis",
   },
   fr: {
     level: "Niveau", moves: "Coups", movesPar: "Coups (par\u00A0{p})", prompt: "Touchez un tube, puis l'endroit où verser",
@@ -41,6 +44,7 @@ export const STRINGS = {
     pour: "Versez le tube {a} dans le tube {b}", freeThisTime: "(gratuit cette fois)", free: "GRATUIT", ad: "\u25B6 PUB",
     sound: "Son", shapes: "Afficher des formes sur les billes (aide pour daltoniens)", board: "Plateau du puzzle", tubeN: "Tube {n}",
     hintFree: "Indice (gratuits restants dans ce niveau : {n})", hintAd: "Indice (regardez une courte vidéo)",
+    daily: "Quotidien", dailyLabel: "Puzzle du jour", dailyN: "Défi #{n}", dailySolved: "Défi du jour #{n} réussi", streak: "Série : {n}", share: "Partager", copied: "Résultat copié", copyFailed: "Impossible de copier le résultat", backToLevels: "Retour aux niveaux",
   },
   de: {
     level: "Level", moves: "Züge", movesPar: "Züge (Par\u00A0{p})", prompt: "Tippe auf eine Röhre, dann auf das Ziel",
@@ -51,6 +55,7 @@ export const STRINGS = {
     pour: "Gieße Röhre {a} in Röhre {b}", freeThisTime: "(diesmal gratis)", free: "GRATIS", ad: "\u25B6 VIDEO",
     sound: "Ton", shapes: "Formen auf den Kugeln zeigen (Hilfe bei Farbenblindheit)", board: "Spielfeld", tubeN: "Röhre {n}",
     hintFree: "Tipp (gratis in diesem Level: {n})", hintAd: "Tipp (kurzes Video ansehen)",
+    daily: "Täglich", dailyLabel: "Tagesrätsel", dailyN: "Tagesrätsel #{n}", dailySolved: "Tagesrätsel #{n} geschafft", streak: "Serie: {n}", share: "Teilen", copied: "Ergebnis kopiert", copyFailed: "Ergebnis konnte nicht kopiert werden", backToLevels: "Zurück zu den Levels",
   },
   it: {
     level: "Livello", moves: "Mosse", movesPar: "Mosse (par\u00A0{p})", prompt: "Tocca una provetta, poi dove versare",
@@ -61,6 +66,7 @@ export const STRINGS = {
     pour: "Versa la provetta {a} nella provetta {b}", freeThisTime: "(gratis questa volta)", free: "GRATIS", ad: "\u25B6 VIDEO",
     sound: "Audio", shapes: "Mostra forme sulle biglie (aiuto per daltonici)", board: "Tabellone del puzzle", tubeN: "Provetta {n}",
     hintFree: "Aiuto (gratis in questo livello: {n})", hintAd: "Aiuto (guarda un breve video)",
+    daily: "Quotidiano", dailyLabel: "Puzzle del giorno", dailyN: "Sfida #{n}", dailySolved: "Sfida del giorno #{n} superata", streak: "Serie: {n}", share: "Condividi", copied: "Risultato copiato", copyFailed: "Impossibile copiare il risultato", backToLevels: "Torna ai livelli",
   },
   ru: {
     level: "Уровень", moves: "Ходы", movesPar: "Ходы (цель\u00A0{p})", prompt: "Нажмите на пробирку, затем туда, куда перелить",
@@ -71,6 +77,7 @@ export const STRINGS = {
     pour: "Перелейте пробирку {a} в пробирку {b}", freeThisTime: "(на этот раз бесплатно)", free: "БЕСПЛАТНО", ad: "\u25B6 ВИДЕО",
     sound: "Звук", shapes: "Показывать фигуры на шариках (помощь при дальтонизме)", board: "Игровое поле", tubeN: "Пробирка {n}",
     hintFree: "Подсказка (бесплатных на этом уровне: {n})", hintAd: "Подсказка (посмотрите короткое видео)",
+    daily: "Пазл дня", dailyLabel: "Ежедневный пазл", dailyN: "Пазл дня #{n}", dailySolved: "Пазл дня #{n} решён", streak: "Серия: {n}", share: "Поделиться", copied: "Результат скопирован", copyFailed: "Не удалось скопировать результат", backToLevels: "К уровням",
   },
   pl: {
     level: "Poziom", moves: "Ruchy", movesPar: "Ruchy (cel\u00A0{p})", prompt: "Dotknij probówki, a potem miejsca, gdzie przelać",
@@ -81,6 +88,7 @@ export const STRINGS = {
     pour: "Przelej probówkę {a} do probówki {b}", freeThisTime: "(tym razem za darmo)", free: "GRATIS", ad: "\u25B6 WIDEO",
     sound: "Dźwięk", shapes: "Pokaż kształty na kulkach (pomoc dla daltonistów)", board: "Plansza", tubeN: "Probówka {n}",
     hintFree: "Pomoc (darmowe na tym poziomie: {n})", hintAd: "Pomoc (obejrzyj krótki film)",
+    daily: "Zagadka dnia", dailyLabel: "Zagadka dnia", dailyN: "Zagadka dnia #{n}", dailySolved: "Zagadka dnia #{n} rozwiązana", streak: "Seria: {n}", share: "Udostępnij", copied: "Skopiowano wynik", copyFailed: "Nie udało się skopiować wyniku", backToLevels: "Wróć do poziomów",
   },
   tr: {
     level: "Seviye", moves: "Hamle", movesPar: "Hamle (hedef\u00A0{p})", prompt: "Bir tüpe dokun, sonra dökeceğin yere dokun",
@@ -91,6 +99,7 @@ export const STRINGS = {
     pour: "{a}. tüpü {b}. tüpe dök", freeThisTime: "(bu sefer ücretsiz)", free: "ÜCRETSİZ", ad: "\u25B6 VİDEO",
     sound: "Ses", shapes: "Bilyelerde şekilleri göster (renk körlüğü yardımı)", board: "Bulmaca tahtası", tubeN: "Tüp {n}",
     hintFree: "İpucu (bu seviyede ücretsiz: {n})", hintAd: "İpucu (kısa bir video izle)",
+    daily: "Günlük", dailyLabel: "Günlük bulmaca", dailyN: "Günlük #{n}", dailySolved: "Günlük #{n} tamamlandı", streak: "Seri: {n}", share: "Paylaş", copied: "Sonuç kopyalandı", copyFailed: "Sonuç kopyalanamadı", backToLevels: "Seviyelere dön",
   },
   ar: {
     level: "المستوى", moves: "الحركات", movesPar: "الحركات (الهدف\u00A0{p})", prompt: "اضغط على أنبوب، ثم اضغط حيث تريد السكب",
@@ -101,6 +110,7 @@ export const STRINGS = {
     pour: "اسكب الأنبوب {a} في الأنبوب {b}", freeThisTime: "(مجانًا هذه المرة)", free: "مجانًا", ad: "\u25B6 إعلان",
     sound: "الصوت", shapes: "إظهار أشكال على الكرات (مساعدة لعمى الألوان)", board: "لوحة اللغز", tubeN: "الأنبوب {n}",
     hintFree: "تلميح (المجاني في هذا المستوى: {n})", hintAd: "تلميح (شاهد فيديو قصيرًا)",
+    daily: "اليومي", dailyLabel: "لغز اليوم", dailyN: "لغز اليوم #{n}", dailySolved: "اكتمل لغز اليوم #{n}", streak: "السلسلة: {n}", share: "مشاركة", copied: "تم نسخ النتيجة", copyFailed: "تعذّر نسخ النتيجة", backToLevels: "العودة إلى المستويات",
   },
   ur: {
     level: "لیول", moves: "چالیں", movesPar: "چالیں (ہدف\u00A0{p})", prompt: "کسی ٹیوب پر ٹیپ کریں، پھر وہاں ٹیپ کریں جہاں ڈالنا ہے",
@@ -111,6 +121,7 @@ export const STRINGS = {
     pour: "ٹیوب {a} کو ٹیوب {b} میں ڈالیں", freeThisTime: "(اس بار مفت)", free: "مفت", ad: "\u25B6 اشتہار",
     sound: "آواز", shapes: "کنچوں پر شکلیں دکھائیں (کلر بلائنڈ افراد کے لیے مدد)", board: "پزل بورڈ", tubeN: "ٹیوب {n}",
     hintFree: "اشارہ (اس لیول پر مفت: {n})", hintAd: "اشارہ (ایک مختصر ویڈیو دیکھیں)",
+    daily: "روزانہ", dailyLabel: "روزانہ پزل", dailyN: "روزانہ پزل #{n}", dailySolved: "روزانہ پزل #{n} مکمل", streak: "لگاتار دن: {n}", share: "شیئر کریں", copied: "نتیجہ کاپی ہو گیا", copyFailed: "نتیجہ کاپی نہیں ہو سکا", backToLevels: "لیولز پر واپس",
   },
   hi: {
     level: "लेवल", moves: "चालें", movesPar: "चालें (लक्ष्य\u00A0{p})", prompt: "किसी ट्यूब पर टैप करें, फिर वहाँ टैप करें जहाँ डालना है",
@@ -121,6 +132,7 @@ export const STRINGS = {
     pour: "ट्यूब {a} को ट्यूब {b} में डालें", freeThisTime: "(इस बार मुफ़्त)", free: "मुफ़्त", ad: "\u25B6 विज्ञापन",
     sound: "आवाज़", shapes: "कंचों पर आकृतियाँ दिखाएँ (रंग-अंधता में मदद)", board: "पहेली बोर्ड", tubeN: "ट्यूब {n}",
     hintFree: "संकेत (इस लेवल पर मुफ़्त: {n})", hintAd: "संकेत (एक छोटा वीडियो देखें)",
+    daily: "रोज़ाना", dailyLabel: "आज की पहेली", dailyN: "आज की पहेली #{n}", dailySolved: "आज की पहेली #{n} पूरी हुई", streak: "लगातार दिन: {n}", share: "शेयर करें", copied: "नतीजा कॉपी हो गया", copyFailed: "नतीजा कॉपी नहीं हो सका", backToLevels: "लेवल पर वापस",
   },
   id: {
     level: "Level", moves: "Langkah", movesPar: "Langkah (par\u00A0{p})", prompt: "Ketuk tabung, lalu ketuk tempat menuang",
@@ -131,6 +143,7 @@ export const STRINGS = {
     pour: "Tuang tabung {a} ke tabung {b}", freeThisTime: "(gratis kali ini)", free: "GRATIS", ad: "\u25B6 IKLAN",
     sound: "Suara", shapes: "Tampilkan bentuk pada kelereng (bantuan buta warna)", board: "Papan teka-teki", tubeN: "Tabung {n}",
     hintFree: "Petunjuk (gratis di level ini: {n})", hintAd: "Petunjuk (tonton video singkat)",
+    daily: "Harian", dailyLabel: "Teka-teki harian", dailyN: "Harian #{n}", dailySolved: "Harian #{n} selesai", streak: "Beruntun: {n}", share: "Bagikan", copied: "Hasil disalin", copyFailed: "Gagal menyalin hasil", backToLevels: "Kembali ke level",
   },
   vi: {
     level: "Màn", moves: "Lượt", movesPar: "Lượt (mục tiêu\u00A0{p})", prompt: "Chạm vào một ống, rồi chạm vào nơi muốn rót",
@@ -141,6 +154,7 @@ export const STRINGS = {
     pour: "Rót ống {a} vào ống {b}", freeThisTime: "(lần này miễn phí)", free: "MIỄN PHÍ", ad: "\u25B6 VIDEO",
     sound: "Âm thanh", shapes: "Hiện hình trên các viên bi (hỗ trợ mù màu)", board: "Bảng câu đố", tubeN: "Ống {n}",
     hintFree: "Gợi ý (miễn phí ở màn này: {n})", hintAd: "Gợi ý (xem một video ngắn)",
+    daily: "Hằng ngày", dailyLabel: "Câu đố hằng ngày", dailyN: "Thử thách #{n}", dailySolved: "Hoàn thành thử thách #{n}", streak: "Chuỗi ngày: {n}", share: "Chia sẻ", copied: "Đã sao chép kết quả", copyFailed: "Không sao chép được kết quả", backToLevels: "Về các màn chơi",
   },
   zh: {
     level: "关卡", moves: "步数", movesPar: "步数（目标\u00A0{p}）", prompt: "点一根试管，再点要倒入的位置",
@@ -151,6 +165,7 @@ export const STRINGS = {
     pour: "把第 {a} 根试管倒入第 {b} 根", freeThisTime: "（这次免费）", free: "免费", ad: "\u25B6 广告",
     sound: "声音", shapes: "在弹珠上显示形状（色盲辅助）", board: "谜题面板", tubeN: "试管 {n}",
     hintFree: "提示（本关免费次数：{n}）", hintAd: "提示（观看一段短视频）",
+    daily: "每日", dailyLabel: "每日谜题", dailyN: "每日谜题 #{n}", dailySolved: "每日谜题 #{n} 完成", streak: "连续天数：{n}", share: "分享", copied: "结果已复制", copyFailed: "无法复制结果", backToLevels: "返回关卡",
   },
   "zh-Hant": {
     level: "關卡", moves: "步數", movesPar: "步數（目標\u00A0{p}）", prompt: "點一根試管，再點要倒入的位置",
@@ -161,6 +176,7 @@ export const STRINGS = {
     pour: "把第 {a} 根試管倒入第 {b} 根", freeThisTime: "（這次免費）", free: "免費", ad: "\u25B6 廣告",
     sound: "聲音", shapes: "在彈珠上顯示形狀（色盲輔助）", board: "謎題面板", tubeN: "試管 {n}",
     hintFree: "提示（本關免費次數：{n}）", hintAd: "提示（觀看一段短片）",
+    daily: "每日", dailyLabel: "每日謎題", dailyN: "每日謎題 #{n}", dailySolved: "每日謎題 #{n} 完成", streak: "連續天數：{n}", share: "分享", copied: "結果已複製", copyFailed: "無法複製結果", backToLevels: "返回關卡",
   },
   ja: {
     level: "レベル", moves: "手数", movesPar: "手数（目標\u00A0{p}）", prompt: "チューブをタップして、注ぐ先をタップ",
@@ -171,6 +187,7 @@ export const STRINGS = {
     pour: "チューブ{a}をチューブ{b}に注ぐ", freeThisTime: "（今回は無料）", free: "無料", ad: "\u25B6 広告",
     sound: "サウンド", shapes: "ビー玉に形を表示（色覚サポート）", board: "パズル盤面", tubeN: "チューブ {n}",
     hintFree: "ヒント（このレベルの無料分：{n}）", hintAd: "ヒント（短い動画を見る）",
+    daily: "デイリー", dailyLabel: "デイリーパズル", dailyN: "デイリー #{n}", dailySolved: "デイリー #{n} クリア", streak: "連続日数：{n}", share: "シェア", copied: "結果をコピーしました", copyFailed: "結果をコピーできませんでした", backToLevels: "レベルに戻る",
   },
   ko: {
     level: "레벨", moves: "이동", movesPar: "이동 (목표\u00A0{p})", prompt: "튜브를 누른 다음, 부을 곳을 누르세요",
@@ -181,6 +198,7 @@ export const STRINGS = {
     pour: "{a}번 튜브를 {b}번 튜브에 부으세요", freeThisTime: "(이번엔 무료)", free: "무료", ad: "\u25B6 광고",
     sound: "소리", shapes: "구슬에 모양 표시 (색각 이상 지원)", board: "퍼즐 보드", tubeN: "튜브 {n}",
     hintFree: "힌트 (이 레벨 무료: {n})", hintAd: "힌트 (짧은 동영상 시청)",
+    daily: "일일", dailyLabel: "오늘의 퍼즐", dailyN: "오늘의 퍼즐 #{n}", dailySolved: "오늘의 퍼즐 #{n} 완료", streak: "연속: {n}일", share: "공유", copied: "결과를 복사했습니다", copyFailed: "결과를 복사하지 못했습니다", backToLevels: "레벨로 돌아가기",
   },
 };
 

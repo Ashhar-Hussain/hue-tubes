@@ -92,8 +92,18 @@ function score(b, [a, c]) {
 
 // Deal a level: shuffle every ball, add the empty tubes, and keep only boards the solver can finish that are not already half-solved.
 export function deal(level) {
-  const { colors, empty } = levelSpec(level);
-  const r = rng(level * 7919 + 13);
+  return dealWith(levelSpec(level), rng(level * 7919 + 13), `level ${level}`);
+}
+
+// The daily puzzle: the same board for everyone on the same day, with 7 to 9 colours.
+export function dailySpec(day) {
+  return { colors: 7 + (((day % 3) + 3) % 3), empty: 2 };
+}
+export function dealDaily(day) {
+  return dealWith(dailySpec(day), rng(day * 104729 + 1000003), `daily puzzle ${day}`);
+}
+
+function dealWith({ colors, empty }, r, name) {
   for (let attempt = 0; attempt < 400; attempt++) {
     const balls = [];
     for (let c = 0; c < colors; c++) for (let i = 0; i < CAP; i++) balls.push(c);
@@ -105,7 +115,7 @@ export function deal(level) {
     const sol = solve(board, 60000);
     if (sol && sol.length >= Math.min(colors * 2, 14)) return { board, par: sol.length };
   }
-  throw new Error(`Could not deal level ${level}`);
+  throw new Error(`Could not deal ${name}`);
 }
 
 export function hint(board) {
