@@ -6,9 +6,9 @@
 A calm colour-sorting puzzle: pour the marbles between tubes until every tube holds one colour. The same game runs in the browser as an installable offline web app and on Android as a native app built with Capacitor, with AdMob ads and Google's consent form. Every build makes a debug APK to install on a phone and an app bundle ready for Google Play.
 
 <p>
+<img src="store/gameplay.gif" width="30%" alt="Level 11 solved at par, move by move">
 <img src="store/screen-1.png" width="30%" alt="Level 4 with five tubes">
 <img src="store/screen-2.png" width="30%" alt="Level 16 with a tube lifted">
-<img src="store/screen-3.png" width="30%" alt="Level 34 with shapes on the marbles">
 </p>
 
 ## What it does
