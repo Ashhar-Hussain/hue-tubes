@@ -204,10 +204,20 @@ import { t as tx, localizePage } from "./i18n.js";
   $("#symbols").setAttribute("aria-pressed", String(store.symbols));
   $("#sound").addEventListener("click", (e) => toggle(e.currentTarget, "sound"));
   $("#symbols").addEventListener("click", (e) => toggle(e.currentTarget, "symbols"));
+  // Long button labels (Russian, Polish, Indonesian) can need a smaller size on narrow phones.
+  function fitFooter() {
+    const footer = $("footer"), btns = [...footer.querySelectorAll(".btn")];
+    const oneRow = () => new Set(btns.map((b) => Math.round(b.getBoundingClientRect().top))).size === 1;
+    footer.classList.remove("tight", "tighter");
+    for (const cls of ["tight", "tighter"]) { if (oneRow()) break; footer.classList.remove("tight", "tighter"); footer.classList.add(cls); }
+  }
   const resizer = new ResizeObserver(() => { if (tubeEls.length) render(); });
   resizer.observe($("main"));
+  new ResizeObserver(fitFooter).observe(document.body);
 
   localizePage();
+  fitFooter();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter).catch(() => {});
   startLevel(store.level);
   ads.init();
   // Offline support for the web version; the Android app already ships its files, so it skips this.

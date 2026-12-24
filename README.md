@@ -38,7 +38,7 @@ Both leave out the service worker and the manifest, since the portal hosts the f
 | Command | What it checks | Result |
 | --- | --- | --- |
 | `npm test` | Rules, 60 dealt levels replayed move by move, following hints to the end on 40 levels; then the ad logic with a fake AdMob plugin (consent, banner, free and rewarded hints, cancelled or failed videos, pacing of full-screen ads, privacy options); then the translation tables (every key and placeholder in every language, label lengths, language choice) | 287 + 27 passed |
-| `npm run test:ui` | Plays real levels in headless Chromium with the hint button: once as the web game, three times as the Android app with a fake plugin (banner space, badge, videos, full-screen ad between levels, ad choices, cancelled video, no consent); then opens the game in all 18 languages on a 360-pixel-wide phone screen and checks that the buttons fit on one row, nothing overflows, right-to-left works and a translated hint can be followed | 28 + 216 passed |
+| `npm run test:ui` | Plays real levels in headless Chromium with the hint button: once as the web game, three times as the Android app with a fake plugin (banner space, badge, videos, full-screen ad between levels, ad choices, cancelled video, no consent); then opens the game in all 18 languages on a 360-pixel-wide phone screen and checks, with the normal font and a wide one, that the buttons fit on one row, nothing overflows, right-to-left works and a translated hint can be followed | 28 + 432 passed |
 | GitHub Actions | Both test sets, then the Android debug APK and release bundle, and a check of the package name, target API and label | see the badge |
 
 ## Project layout

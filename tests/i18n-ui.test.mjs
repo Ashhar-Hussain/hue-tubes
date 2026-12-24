@@ -11,10 +11,17 @@ import { STRINGS, RTL } from "../www/i18n.js";
 const ROOT = fileURLToPath(new URL("../www/", import.meta.url));
 const SHOTS = process.env.I18N_SHOTS; // set to a folder to save one screenshot per language
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+// ?wide=1 serves the page with a wide font (DejaVu Sans, the usual Linux fallback) to check that long
+// labels still fit when the phone's font is wider than expected.
+const WIDE = '<style>body,button{font-family:"DejaVu Sans","Verdana",sans-serif!important}</style></head>';
 const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "") || "index.html";
-  try { res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(await readFile(join(ROOT, path))); }
-  catch { res.writeHead(404); res.end(); }
+  const url = new URL(req.url, "http://x");
+  const path = normalize(decodeURIComponent(url.pathname)).replace(/^\/+/, "") || "index.html";
+  try {
+    let body = await readFile(join(ROOT, path));
+    if (path === "index.html" && url.searchParams.get("wide") === "1") body = String(body).replace("</head>", WIDE);
+    res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body);
+  } catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const BASE = `http://127.0.0.1:${server.address().port}/`;
@@ -22,15 +29,17 @@ if (SHOTS) await mkdir(SHOTS, { recursive: true });
 
 const browser = await chromium.launch();
 let checks = 0;
-const ok = (cond, msg) => { assert.ok(cond, msg); checks++; };
+let font = "";
+const ok = (cond, msg) => { assert.ok(cond, msg + font); checks++; };
 
 try {
-  for (const code of Object.keys(STRINGS)) {
+  for (const code of Object.keys(STRINGS)) for (const wide of [false, true]) {
     const page = await browser.newPage({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2 });
+    font = wide ? " [wide font]" : "";
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-    await page.goto(`${BASE}?lang=${encodeURIComponent(code)}`);
+    await page.goto(`${BASE}?lang=${encodeURIComponent(code)}${wide ? "&wide=1" : ""}`);
     await page.waitForSelector("#board .tube");
     await page.waitForTimeout(150);
 
@@ -72,7 +81,7 @@ try {
     await tubes.nth(nums[1] - 1).click();
     await page.waitForFunction(() => document.querySelector("#moves").textContent === "1", null, { timeout: 3000 });
     ok(true, `${code}: the hinted move was played`);
-    if (SHOTS) await page.screenshot({ path: join(SHOTS, `${code}.png`) });
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `${code}${wide ? "-wide" : ""}.png`) });
     ok(errors.length === 0, `${code}: page errors: ${errors.join(" | ")}`);
     await page.close();
   }
@@ -80,4 +89,4 @@ try {
   await browser.close();
   server.close();
 }
-console.log(`${checks}/${checks} language checks passed (${Object.keys(STRINGS).length} languages)`);
+console.log(`${checks}/${checks} language checks passed (${Object.keys(STRINGS).length} languages, normal and wide font)`);
