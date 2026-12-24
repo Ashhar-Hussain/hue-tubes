@@ -29,6 +29,8 @@ Made to be comfortable
 
 Hue Tubes is free and shows ads. You get one free hint on every level; after that, you can watch a short video for another hint.
 
+**Other languages:** the game speaks 18 languages, and [listing-translations.md](listing-translations.md) has the name, short description and full description in the other 17 for Play Console (Manage translations).
+
 **Category:** Games > Puzzle
 **Tags:** puzzle, sorting, casual, relaxing
 **Contains ads:** Yes
