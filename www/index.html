@@ -26,7 +26,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand img{width:30px;height:30px;border-radius:8px}
 .stat{text-align:center;line-height:1.1}
 .stat b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--soft);text-transform:none}
+.stat span{font-size:12px;color:var(--soft);text-transform:none;word-break:keep-all}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg{width:22px;height:22px}
 .iconbtn[aria-pressed=false]{opacity:.55}
@@ -45,8 +45,8 @@ main{position:relative;display:grid;place-items:center;padding:8px 0}
 .sym .ball i{font-style:normal;position:relative;z-index:1}
 .ball i{display:none}
 .sym .ball i{display:block}
-footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.btn{position:relative;min-width:64px;height:64px;border-radius:20px;border:0;background:rgba(255,255,255,.12);color:var(--ink);display:grid;place-items:center;gap:2px;padding:6px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+footer{display:flex;justify-content:center;gap:clamp(8px,2.8vw,14px);flex-wrap:wrap}
+.btn{position:relative;min-width:64px;height:64px;border-radius:20px;border:0;background:rgba(255,255,255,.12);color:var(--ink);display:grid;place-items:center;gap:2px;padding:6px 8px;font:inherit;font-size:12px;white-space:nowrap;font-weight:700;cursor:pointer}
 .btn .tag{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#2b1557;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.03em;line-height:1.4}
 .btn.wait{opacity:.6;cursor:progress}
 .btn svg{width:24px;height:24px}
@@ -77,27 +77,27 @@ footer{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 <div class="app">
   <header>
     <div class="brand"><img src="icons/icon-192.png" alt="">Hue Tubes</div>
-    <div class="stat"><b id="level">1</b><span>Level</span></div>
+    <div class="stat"><b id="level">1</b><span data-i18n="level">Level</span></div>
     <div class="stat"><b id="moves">0</b><span id="par">Moves</span></div>
     <div style="display:flex;gap:6px">
-      <button class="iconbtn" id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
-      <button class="iconbtn" id="symbols" aria-pressed="false" aria-label="Show shapes on marbles (colour-blind help)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M17 4l3 5h-6z"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14l3 3-3 3-3-3z"/></svg></button>
+      <button class="iconbtn" id="sound" aria-pressed="true" aria-label="Sound" data-i18n-label="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+      <button class="iconbtn" id="symbols" aria-pressed="false" aria-label="Show shapes on marbles (colour-blind help)" data-i18n-label="shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M17 4l3 5h-6z"/><rect x="4" y="14" width="6" height="6"/><path d="M17 14l3 3-3 3-3-3z"/></svg></button>
     </div>
   </header>
   <main>
-    <p class="prompt" id="prompt">Tap a tube, then tap where to pour</p>
-    <div class="board" id="board" aria-label="Puzzle board"></div>
+    <p class="prompt" id="prompt" data-i18n="prompt">Tap a tube, then tap where to pour</p>
+    <div class="board" id="board" aria-label="Puzzle board" data-i18n-label="board"></div>
   </main>
   <footer>
-    <button class="btn" id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
-    <button class="btn" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Restart</button>
-    <button class="btn" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg>Hint<b class="tag" id="hintTag" hidden></b></button>
-    <button class="btn" id="extra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v13a4 4 0 0 0 8 0V3"/><path d="M12 7v6M9 10h6"/></svg>+ Tube</button>
+    <button class="btn" id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span data-i18n="undo">Undo</span></button>
+    <button class="btn" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span data-i18n="restart">Restart</span></button>
+    <button class="btn" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2.1h5.2c0-.9.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg><span data-i18n="hint">Hint</span><b class="tag" id="hintTag" hidden></b></button>
+    <button class="btn" id="extra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v13a4 4 0 0 0 8 0V3"/><path d="M12 7v6M9 10h6"/></svg><span data-i18n="tube">+ Tube</span></button>
   </footer>
-  <div class="legal"><a href="privacy.html">Privacy</a><button type="button" id="adChoices" hidden>Ad choices</button></div>
+  <div class="legal"><a href="privacy.html" data-i18n="privacy">Privacy</a><button type="button" id="adChoices" hidden data-i18n="adChoices">Ad choices</button></div>
 </div>
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winH">
-  <div class="card"><h2 id="winH">Level solved</h2><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div><p id="winText"></p><button class="go" id="next">Next level</button></div>
+  <div class="card"><h2 id="winH" data-i18n="solvedTitle">Level solved</h2><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span></div><p id="winText"></p><button class="go" id="next" data-i18n="next">Next level</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="app.js"></script>

@@ -16,6 +16,7 @@ A calm colour-sorting puzzle: pour the marbles between tubes until every tube ho
 - **Endless levels that can all be solved.** Each level is dealt from a seed, and a solver checks it before it is shown and sets the par. Puzzles grow from 3 to 12 colours.
 - **Hints that lead somewhere.** A hint is the next move of one full solution. Solving again from scratch after each move can suggest undoing the last move, so a player could go round in circles; the hint planner keeps its solution and only plans again when the player leaves it.
 - **Undo, Restart, one extra tube per level, stars for par**, sound and haptics, a shapes-on-marbles mode for colour-blind players, keyboard and reduced-motion support.
+- **18 languages** ([www/i18n.js](www/i18n.js)): English, Spanish, Portuguese, French, German, Italian, Russian, Polish, Turkish, Arabic, Urdu, Hindi, Indonesian, Vietnamese, Chinese (Simplified and Traditional), Japanese and Korean. The language follows the browser or phone setting (`?lang=ur` forces one), Arabic and Urdu are laid out right to left, and the texts avoid plural forms so one template fits every number.
 - **Android app with ads that respect players** ([www/ads.js](www/ads.js)):
   - Google's consent form (UMP) runs before any ad request where the law requires it, and an "Ad choices" link lets players change their mind later.
   - A banner at the bottom; the game moves its buttons up so nothing is covered.
@@ -36,8 +37,8 @@ Both leave out the service worker and the manifest, since the portal hosts the f
 
 | Command | What it checks | Result |
 | --- | --- | --- |
-| `npm test` | Rules, 60 dealt levels replayed move by move, following hints to the end on 40 levels; then the ad logic with a fake AdMob plugin (consent, banner, free and rewarded hints, cancelled or failed videos, pacing of full-screen ads, privacy options) | 287 + 15 passed |
-| `npm run test:ui` | Plays real levels in headless Chromium with the hint button: once as the web game, three times as the Android app with a fake plugin (banner space, badge, videos, full-screen ad between levels, ad choices, cancelled video, no consent) | 28 passed |
+| `npm test` | Rules, 60 dealt levels replayed move by move, following hints to the end on 40 levels; then the ad logic with a fake AdMob plugin (consent, banner, free and rewarded hints, cancelled or failed videos, pacing of full-screen ads, privacy options); then the translation tables (every key and placeholder in every language, label lengths, language choice) | 287 + 27 passed |
+| `npm run test:ui` | Plays real levels in headless Chromium with the hint button: once as the web game, three times as the Android app with a fake plugin (banner space, badge, videos, full-screen ad between levels, ad choices, cancelled video, no consent); then opens the game in all 18 languages on a 360-pixel-wide phone screen and checks that the buttons fit on one row, nothing overflows, right-to-left works and a translated hint can be followed | 28 + 216 passed |
 | GitHub Actions | Both test sets, then the Android debug APK and release bundle, and a check of the package name, target API and label | see the badge |
 
 ## Project layout
@@ -46,6 +47,7 @@ Both leave out the service worker and the manifest, since the portal hosts the f
 www/                 the game (also published as the web version)
   game-core.js       rules, seeded deal, solver, hint planner (pure functions)
   app.js, index.html game screen
+  i18n.js            interface text in 18 languages and the language choice
   ads.js             consent, banner, rewarded hints and full-screen ads (Android only)
   ads-config.js      ad unit IDs and ad rules
   privacy.html       privacy policy for the web and Android versions

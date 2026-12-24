@@ -1,5 +1,6 @@
 import { CAP, deal, canPour, isDone, isSolved, hintPlanner, topRun } from "./game-core.js";
 import setupAds from "./ads.js";
+import { t as tx, localizePage } from "./i18n.js";
 {
   const $ = (s) => document.querySelector(s);
   // Twelve marble colours chosen to stay apart from each other, each with a shape for colour-blind play.
@@ -45,7 +46,7 @@ import setupAds from "./ads.js";
     tubes = keepBoard || start.map((t) => t.slice());
     history = []; selected = -1; movesMade = 0; extraUsed = false;
     $("#level").textContent = level;
-    $("#par").textContent = `Moves (par ${par})`;
+    $("#par").textContent = tx("movesPar", { p: par });
     $("#prompt").style.opacity = level === 1 ? "1" : "0";
     $("#win").classList.remove("on");
     ads.onLevel(level);
@@ -74,7 +75,7 @@ import setupAds from "./ads.js";
       const row = document.createElement("div"); row.className = "row";
       for (let i = r * perRow; i < Math.min(tubes.length, (r + 1) * perRow); i++) {
         const t = document.createElement("button");
-        t.className = "tube"; t.type = "button"; t.setAttribute("aria-label", `Tube ${i + 1}`);
+        t.className = "tube"; t.type = "button"; t.setAttribute("aria-label", tx("tubeN", { n: i + 1 }));
         t.addEventListener("click", () => tap(i));
         row.append(t); tubeEls[i] = t;
       }
@@ -151,9 +152,9 @@ import setupAds from "./ads.js";
     const stars = movesMade <= par ? 3 : movesMade <= Math.ceil(par * 1.3) ? 2 : 1;
     store.best[level] = Math.min(store.best[level] || Infinity, movesMade);
     store.level = level + 1; save();
-    $("#winH").textContent = `Level ${level} solved`;
+    $("#winH").textContent = tx("solved", { n: level });
     $("#stars").replaceChildren(...[0, 1, 2].map((k) => { const s = document.createElement("span"); s.textContent = "★"; if (k < stars) s.className = "on"; return s; }));
-    $("#winText").textContent = `${movesMade} moves, par ${par}.${stars === 3 ? " Perfect!" : " Try for fewer moves next time."}`;
+    $("#winText").textContent = `${tx("result", { m: movesMade, p: par })} ${tx(stars === 3 ? "perfect" : "tryFewer")}`;
     $("#win").classList.add("on"); sfx.win();
     if (ads.levelSolved) ads.levelSolved(level, stars);
     $("#next").focus();
@@ -167,29 +168,29 @@ import setupAds from "./ads.js";
   });
   $("#undo").addEventListener("click", () => { if (busy || !history.length) return; tubes = history.pop(); movesMade = Math.max(0, movesMade - 1); selected = -1; if (tubes.length !== tubeEls.length) build(); render(); tone(440, 0.05); });
   $("#restart").addEventListener("click", () => { if (busy) return; tubes = start.map((t) => t.slice()); history = []; movesMade = 0; selected = -1; extraUsed = false; build(); render(); tone(330, 0.08); });
-  $("#extra").addEventListener("click", () => { if (busy || extraUsed) return; history.push(tubes.map((t) => t.slice())); tubes.push([]); extraUsed = true; build(); render(); toast("Extra tube added"); tone(700, 0.08); });
+  $("#extra").addEventListener("click", () => { if (busy || extraUsed) return; history.push(tubes.map((t) => t.slice())); tubes.push([]); extraUsed = true; build(); render(); toast(tx("extraAdded")); tone(700, 0.08); });
   // A hint is checked first, so a free hint or a video is never spent when no move can help.
   $("#hint").addEventListener("click", () => {
     if (busy) return;
     busy = true;
     setTimeout(async () => {
       const h = findHint(colorsOf());
-      if (!h) { busy = false; toast("No way out from here. Try Undo or Restart."); sfx.nope(); return; }
+      if (!h) { busy = false; toast(tx("noWay")); sfx.nope(); return; }
       let gate;
       try { gate = await ads.requestHint(); } finally { busy = false; }
-      if (!gate.ok) { if (gate.reason === "cancelled") toast("Watch the video to the end to get a hint"); return; }
+      if (!gate.ok) { if (gate.reason === "cancelled") toast(tx("watchToEnd")); return; }
       selected = -1; render();
       h.forEach((i) => { tubeEls[i].classList.remove("hint"); void tubeEls[i].offsetWidth; tubeEls[i].classList.add("hint"); });
-      toast(`Pour tube ${h[0] + 1} into tube ${h[1] + 1}${gate.via === "fallback" ? " (free this time)" : ""}`);
+      toast(tx("pour", { a: h[0] + 1, b: h[1] + 1 }) + (gate.via === "fallback" ? ` ${tx("freeThisTime")}` : ""));
     }, 20);
   });
   // Ads only run in the Android app: the banner's height is kept clear and the hint button shows what a hint costs.
   function renderAds(s) {
     document.documentElement.style.setProperty("--ad-h", `${s.bannerHeight}px`);
     const tag = $("#hintTag"), btn = $("#hint");
-    if (!s.enabled) { tag.hidden = true; btn.setAttribute("aria-label", "Hint"); }
-    else if (s.freeHints > 0) { tag.hidden = false; tag.textContent = "FREE"; btn.setAttribute("aria-label", `Hint (${s.freeHints} free on this level)`); }
-    else { tag.hidden = false; tag.textContent = "\u25B6 AD"; btn.setAttribute("aria-label", "Hint (watch a short video ad)"); }
+    if (!s.enabled) { tag.hidden = true; btn.setAttribute("aria-label", tx("hint")); }
+    else if (s.freeHints > 0) { tag.hidden = false; tag.textContent = tx("free"); btn.setAttribute("aria-label", tx("hintFree", { n: s.freeHints })); }
+    else { tag.hidden = false; tag.textContent = tx("ad"); btn.setAttribute("aria-label", tx("hintAd")); }
     btn.classList.toggle("wait", s.busy);
     $("#adChoices").hidden = !s.privacyOptions;
     // a web portal's video ad mutes the game while it plays
@@ -206,6 +207,7 @@ import setupAds from "./ads.js";
   const resizer = new ResizeObserver(() => { if (tubeEls.length) render(); });
   resizer.observe($("main"));
 
+  localizePage();
   startLevel(store.level);
   ads.init();
   // Offline support for the web version; the Android app already ships its files, so it skips this.
